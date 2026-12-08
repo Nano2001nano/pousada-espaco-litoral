@@ -51,6 +51,7 @@ interface Hospedagem {
  * - Lista todas as estadias ativas/passadas ordenadas por data de criação;
  * - Permite alternar rapidamente o status da conta (Em Aberto / Fechada);
  * - Abre modal para lançamento rápido de itens consumidos no frigobar;
+ * - Direciona para a edição completa da estadia;
  * - Recalcula e persiste saldos a pagar diretamente no Cloud Firestore.
  */
 export default function GerenciamentoPousada() {
@@ -295,17 +296,23 @@ export default function GerenciamentoPousada() {
                   </div>
                 </div>
 
-                {/* Ações: Lançamento de Consumo e Exclusão */}
-                <div className="grid grid-cols-2 gap-2 mt-1">
+                {/* Ações: Lançamento de Consumo, Edição e Exclusão */}
+                <div className="grid grid-cols-3 gap-2 mt-1">
                   <button
                     onClick={() => setSelectedHospedagem(hosp)}
-                    className="py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-bold transition-colors flex items-center justify-center gap-1.5 shadow-sm"
+                    className="py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-bold transition-colors flex items-center justify-center gap-1 shadow-sm"
                   >
                     🥤 + Consumo
                   </button>
                   <button
+                    onClick={() => router.push(`/gerenciamento/editar/${hosp.id}`)}
+                    className="py-2.5 bg-amber-100 hover:bg-amber-200 text-amber-800 rounded-xl text-xs font-bold transition-colors border border-amber-300 flex items-center justify-center gap-1"
+                  >
+                    ✏️ Editar
+                  </button>
+                  <button
                     onClick={() => handleDelete(hosp.id)}
-                    className="py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-bold transition-colors border border-rose-200 flex items-center justify-center gap-1.5"
+                    className="py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-bold transition-colors border border-rose-200 flex items-center justify-center gap-1"
                   >
                     🗑️ Excluir
                   </button>
