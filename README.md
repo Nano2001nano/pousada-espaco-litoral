@@ -37,12 +37,3 @@ Sistema desenvolvido sob medida para digitalizar e centralizar a rotina operacio
 * **Estilização:** Tailwind CSS (Paleta personalizada temática de verão: Sand, Amber & Emerald)
 * **Backend & Banco de Dados:** Firebase Firestore (Sincronização em tempo real)
 * **Hospedagem & CI/CD:** Vercel
-
----
-
-## 💻 Como Rodar Localmente
-
-1. Clone o repositório:
-```bash
-git clone [https://github.com/Nano2001nano/pousada-espaco-litoral.git](https://github.com/Nano2001nano/pousada-espaco-litoral.git)
-cd pousada-espaco-litoral
